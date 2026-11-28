@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CERTIFICATE OF USELESSNESS — International Department of Useless Talents</title>
+  <meta name="description" content="International Department of Useless Talents — Recognizing Skills That Nobody Asked For! Uselessness interview, fake govt verification, UselessGPT, courtroom & PNG/PDF certificate generator." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Optional CDN Libraries: Confetti & jsPDF (graceful fallbacks built into script.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Animated Background Cosmos & Floating Meme Emojis -->
+  <div class="bg-cosmos" aria-hidden="true">
+    <div class="orb orb-purple"></div>
+    <div class="orb orb-pink"></div>
+    <div class="orb orb-gold"></div>
+    <div class="grid-overlay"></div>
+    <div id="floating-emojis" class="floating-emojis"></div>
+  </div>
+
+  <!-- Live Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Full-Screen Comedy Chaos Overlay ("DON'T CLICK THIS BUTTON") -->
+  <div id="chaos-overlay" class="chaos-overlay hidden" role="dialog" aria-modal="true" aria-label="Comedy Chaos Alert">
+    <div class="chaos-box">
+      <div class="chaos-emojis">🤪 🚨 😵‍💫 💥 🕺 📢 😂</div>
+      <h2>ABEY SAALE! WE TOLD YOU NOT TO CLICK IT!</h2>
+      <p>You have officially woken up 27 sleeping government officers. Congratulations, now nobody is working even harder.</p>
+      <button id="close-chaos-btn" class="btn btn-primary" type="button">😅 Sorry Bhai, Close This</button>
+    </div>
+  </div>
+
+  <!-- Fake System Crash Screen ("SYSTEM HANG HO GAYA!") -->
+  <div id="crash-overlay" class="crash-overlay hidden" role="dialog" aria-modal="true" aria-label="Fake System Crash Screen">
+    <div class="crash-terminal">
+      <div class="crash-sad">:(</div>
+      <h2>SYSTEM HANG HO GAYA! (ERROR 404: BRAIN NOT FOUND)</h2>
+      <p>The International Department of Useless Talents encountered too much productivity (0.02%) and crashed out of sheer shock.</p>
+      <p class="crash-code">STOP_CODE: CHAI_BREAK_REQUIRED | MEME_OVERFLOW_EXCEPTION</p>
+      <div class="crash-actions">
+        <button id="restart-crash-btn" class="btn btn-primary" type="button">🔄 Restart Website &amp; Brain</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Random Harmless Funny Popup -->
+  <div id="random-popup" class="random-popup glass-card hidden" role="dialog" aria-label="Departmental Surprise Popup">
+    <div class="popup-header">
+      <span>📢 GOVT. CHAI-TIME CHECK</span>
+      <button id="dismiss-popup-btn" class="popup-close" type="button" aria-label="Close popup">✕</button>
+    </div>
+    <p id="random-popup-text">Are you pretending to work while scrolling this website?</p>
+    <div class="popup-btns">
+      <button id="popup-yes-btn" class="btn btn-sm btn-primary" type="button">Yes (Proudly) 😎</button>
+      <button id="popup-no-btn" class="btn btn-sm btn-ghost" type="button">Shhh Boss is Watching 🤫</button>
+    </div>
+  </div>
+
+  <!-- Secret Modal (Logo Click / Ultimate Legend) -->
+  <div id="secret-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="secret-modal-title">
+    <div class="modal-card glass-card">
+      <h3 id="secret-modal-title">🕵️ TOP SECRET FILE UNLOCKED</h3>
+      <p id="secret-modal-body">You clicked the official emblem! Secret memo: Our minister has been on lunch break since 2019.</p>
+      <button id="close-secret-modal" class="btn btn-primary" type="button">Roger That, Boss 🫡</button>
+    </div>
+  </div>
+
+  <!-- Top Official Notice Ticker -->
+  <div class="notice-ticker" role="region" aria-label="Official Government Notice">
+    <span class="ticker-badge">GOVT. NOTICE</span>
+    <div class="ticker-scroll">
+      <div class="ticker-track">
+        <span>📢 NOTICE: Due to extreme laziness, our department will remain closed during working hours.</span>
+        <span>☕ BREAKING: Chai break extended indefinitely until further laziness.</span>
+        <span>😴 UPDATE: 27 Officers sleeping peacefully. Please keep your clicks quiet.</span>
+        <span>🏆 MOTTO: "Recognizing Skills That Nobody Asked For!"</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="top">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <button id="brand-logo-btn" class="brand-logo" type="button" title="Official Emblem (Click 3 times for a secret!)">
+        <span class="brand-seal" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38">
+            <circle cx="32" cy="32" r="30" fill="#eab308" stroke="#fef08a" stroke-width="3" />
+            <circle cx="32" cy="32" r="24" fill="none" stroke="#451a03" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="32" y="37" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#291403">IDUT</text>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong class="brand-title">CERTIFICATE OF USELESSNESS</strong>
+          <small class="brand-sub">Int'l Dept. of Useless Talents</small>
+        </span>
+      </button>
+
+      <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#reaction-engine">Reactions</a></li>
+        <li><a href="#interview">Interview</a></li>
+        <li><a href="#generator">Generator</a></li>
+        <li><a href="#uselessgpt">UselessGPT</a></li>
+        <li><a href="#courtroom">Court</a></li>
+        <li><a href="#hall-of-fame">Hall of Fame</a></li>
+      </ul>
+
+      <div class="nav-tools">
+        <button id="trigger-crash-btn" class="crash-mini-btn" type="button" title="Simulate Fake System Hang">💥 Hang</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         SECTION 1: HOMEPAGE HERO
+         ===================================================================== -->
+    <section class="hero-section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="slogan-pill">
+            <span>🏛️ OFFICIAL SLOGAN:</span>
+            <strong>"Recognizing Skills That Nobody Asked For!"</strong>
+          </div>
+
+          <h1 class="hero-heading">
+            WELCOME TO THE <span class="gradient-text">INTERNATIONAL DEPARTMENT</span> OF USELESS TALENTS
+          </h1>
+
+          <p class="hero-subtitle">Finally! Your useless skills have found their destination.</p>
+          <p class="hero-funny-copy">
+            You have wasted your entire life doing absolutely nothing. We are proud of you.
+          </p>
+
+          <!-- Fake Government Notice Box -->
+          <div class="gov-notice-box" role="note">
+            <span class="notice-stamp">OFFICIAL CIRCULAR</span>
+            <p>
+              <strong>NOTICE:</strong> Due to extreme laziness, our department will remain closed during working hours.
+            </p>
+          </div>
+
+          <!-- Primary CTA Buttons -->
+          <div class="hero-actions">
+            <a href="#generator" id="hero-generate-btn" class="btn btn-primary btn-lg">📜 GENERATE MY CERTIFICATE</a>
+            <a href="#interview" id="check-uselessness-btn" class="btn btn-secondary btn-lg">🧪 CHECK MY USELESSNESS</a>
+            <div class="buzzer-housing" title="Seriously, do NOT press this buzzer">
+              <button id="dont-click-hero-btn" class="buzzer-btn" type="button" aria-label="Don't click this emergency buzzer button">
+                <span class="buzzer-gloss" aria-hidden="true"></span>
+                <span class="buzzer-label">🚨 DON'T<br />CLICK</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Fake Live Department Status -->
+          <div class="dept-status glass-card" aria-label="Live Department Status">
+            <div class="status-header">
+              <span class="live-dot"></span> LIVE DEPARTMENT STATUS (UPDATED WHENEVER)
+            </div>
+            <div class="status-grid">
+              <div class="status-card">
+                <span class="status-val zero">0</span>
+                <span class="status-lbl">Officers working</span>
+              </div>
+              <div class="status-card">
+                <span class="status-val gold" id="stat-sleeping">27</span>
+                <span class="status-lbl">Officers sleeping</span>
+              </div>
+              <div class="status-card">
+                <span class="status-val pink" id="stat-pending">9,999</span>
+                <span class="status-lbl">Applications pending</span>
+              </div>
+              <div class="status-card">
+                <span class="status-val purple">0.01%</span>
+                <span class="status-lbl">Productivity</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Large Animated Golden Certificate Illustration -->
+        <div class="hero-right">
+          <div class="hero-illustration-wrap">
+            <div class="meme-sticker sticker-1">🔥 100% Riyal</div>
+            <div class="meme-sticker sticker-2">😴 Govt. Approved</div>
+            <div class="meme-sticker sticker-3">✨ Zero Talent Needed</div>
+
+            <div class="hero-golden-cert">
+              <div class="hero-cert-inner">
+                <div class="hero-cert-top">GOVT. OF NOTHING AT ALL</div>
+                <div class="hero-cert-title">CERTIFICATE OF USELESSNESS</div>
+                <div class="hero-cert-ribbon">AWARDED FOR DOING ABSOLUTELY NOTHING</div>
+                <div class="hero-cert-lines">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="hero-cert-bottom">
+                  <div class="hero-cert-sig">Sign: Sleepy Officer</div>
+                  <div class="hero-cert-seal">★<br />IDUT</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: WHAT IS YOUR REACTION? (REACTION ENGINE)
+         ===================================================================== -->
+    <section class="section" id="reaction-engine">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">DESI SITUATION SIMULATOR</span>
+          <h2 class="section-title">WHAT IS YOUR REACTION?</h2>
+          <p class="section-desc">
+            Life throws tragic situations at you (like Monday morning or surprise tests). Discover your mathematically accurate funny reaction.
+          </p>
+        </div>
+
+        <div class="reaction-card glass-card">
+          <div class="reaction-display" id="reaction-display">
+            <div class="reaction-scenario-label">SCENARIO</div>
+            <div class="reaction-scenario" id="reaction-scenario">When someone says there is an exam tomorrow:</div>
+            <div class="reaction-answer-wrap" id="reaction-answer-wrap">
+              <span class="reaction-emoji" id="reaction-emoji">😱</span>
+              <span class="reaction-text" id="reaction-text">"FHAaaaa!"</span>
+            </div>
+            <p class="reaction-sub" id="reaction-sub">Status: Brain immediately switches to Airplane Mode.</p>
+          </div>
+          <button id="generate-reaction-btn" class="btn btn-primary btn-lg" type="button">
+            ⚡ GENERATE MY REACTION
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: 7-QUESTION USELESSNESS INTERVIEW
+         ===================================================================== -->
+    <section class="section" id="interview">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">MANDATORY SCREENING • ROUND 1</span>
+          <h2 class="section-title">THE USELESSNESS INTERVIEW</h2>
+          <p class="section-desc">
+            Before our sleepy clerks touch your file, you must survive 7 brutally honest questions.
+          </p>
+        </div>
+
+        <div class="interview-box glass-card">
+          <div class="interview-top">
+            <span id="interview-progress-text">Question 1 of 7</span>
+            <span id="interview-tag" class="pill-tag">HR Checking Laziness...</span>
+          </div>
+          <div class="progress-bar-track">
+            <div id="interview-progress-fill" class="progress-bar-fill" style="width: 14%;"></div>
+          </div>
+
+          <div id="interview-q-view">
+            <h3 id="interview-question" class="interview-question">Loading question...</h3>
+            <div id="interview-options" class="interview-options"></div>
+          </div>
+
+          <div id="interview-result-view" class="interview-result hidden">
+            <div class="result-emoji">🎉😭🏆</div>
+            <h3>INTERVIEW COMPLETED!</h3>
+            <p class="result-lead">Unfortunately, we found absolutely no useful talent.</p>
+            <p class="result-congrats">BUT CONGRATULATIONS! YOU ARE PERFECT FOR OUR DEPARTMENT.</p>
+            <div id="interview-summary-badge" class="interview-summary-badge"></div>
+            <div class="interview-result-btns">
+              <a href="#verification" id="go-to-verify-btn" class="btn btn-primary">🏛️ Proceed to Govt. Verification</a>
+              <button id="retake-interview-btn" class="btn btn-ghost" type="button">🔄 Retake Interview</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5: FAKE GOVERNMENT VERIFICATION
+         ===================================================================== -->
+    <section class="section" id="verification">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">MINISTRY OF POINTLESS PAPERWORK</span>
+          <h2 class="section-title">FAKE GOVERNMENT VERIFICATION</h2>
+          <p class="section-desc">
+            Watch our ultra-slow bureaucratic servers verify your laziness credentials in real time.
+          </p>
+        </div>
+
+        <div class="verify-box glass-card">
+          <div class="verify-status-row">
+            <span id="verify-phase-label">Ready to inspect your laziness...</span>
+            <strong id="verify-pct">0%</strong>
+          </div>
+          <div class="progress-bar-track large">
+            <div id="verify-progress-fill" class="progress-bar-fill" style="width: 0%;"></div>
+          </div>
+
+          <div class="verify-log" id="verify-log">
+            <p class="verify-idle-msg">Click "Start Official Verification" to wake up Officer Sharma.</p>
+          </div>
+
+          <div id="verify-approved-banner" class="verify-approved hidden">
+            <div class="approved-stamp">✅ APPLICATION APPROVED!</div>
+            <p>Your uselessness is officially recognized.</p>
+          </div>
+
+          <div class="verify-actions">
+            <button id="start-verify-btn" class="btn btn-primary" type="button">🔍 Start Official Verification</button>
+            <a href="#generator" class="btn btn-secondary">📜 Go to Certificate Generator</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6: RUNAWAY BUTTON PRANK
+         ===================================================================== -->
+    <section class="section" id="runaway-prank">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">OFFICIAL DEPARTMENT PRANK ZONE</span>
+          <h2 class="section-title">CATCH THESE LAZY BUTTONS</h2>
+          <p class="section-desc">
+            Don't worry—your real download buttons work properly below. <em>These</em> buttons, however, refuse to do any work.
+          </p>
+        </div>
+
+        <div class="prank-arena glass-card" id="prank-arena">
+          <div class="prank-hud">
+            <span>Escape Attempts: <strong id="prank-attempts">0</strong></span>
+            <span id="prank-message" class="prank-message">Try hovering or clicking any button below!</span>
+          </div>
+          <div class="prank-stage" id="prank-stage">
+            <button class="runaway-btn btn-primary" type="button" data-prank="1">Download Certificate</button>
+            <button class="runaway-btn btn-secondary" type="button" data-prank="2">Claim Your Award</button>
+            <button class="runaway-btn btn-accent" type="button" data-prank="3">Click Me</button>
+            <button class="runaway-btn btn-danger" type="button" data-prank="4">Get Free Money</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 7: USELESSNESS CERTIFICATE GENERATOR, SCORE, ROAST & SCANNER
+         ===================================================================== -->
+    <section class="section" id="generator">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">OFFICIAL PRINTING PRESS • ROOM 404</span>
+          <h2 class="section-title">USELESSNESS CERTIFICATE GENERATOR</h2>
+          <p class="section-desc">
+            Enter your name, pick from 25+ world-class useless talents, generate your official certificate, and export a crisp PNG or PDF!
+          </p>
+        </div>
+
+        <div class="generator-layout">
+          <!-- Form -->
+          <form id="cert-form" class="cert-form glass-card" novalidate>
+            <div class="form-group">
+              <label for="input-name">Full Name</label>
+              <input id="input-name" type="text" maxlength="44" placeholder="e.g., Rahul '5 More Minutes' Sharma" value="Aarav 'Chalta Hai' Verma" required />
+            </div>
+
+            <div class="form-group">
+              <div class="label-between">
+                <label for="input-talent">Useless Talent (25+ Options)</label>
+                <button id="random-talent-btn" class="mini-link-btn" type="button">🎲 Random Talent</button>
+              </div>
+              <select id="input-talent"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="input-level">Achievement Level</label>
+              <select id="input-level">
+                <option value="District Level Chalta Hai">District Level Chalta Hai</option>
+                <option value="State Champion of Laziness">State Champion of Laziness</option>
+                <option value="National Legend of Procrastination">National Legend of Procrastination</option>
+                <option value="International Padma-Shree of Nothing">International Padma-Shree of Nothing</option>
+                <option value="Supreme Galaxy Overthinker">Supreme Galaxy Overthinker</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="input-desc">Optional Funny Description</label>
+              <textarea id="input-desc" rows="2" maxlength="140" placeholder="Add extra details about your shameless excellence...">Has successfully ignored 47 alarms and 12 responsibilities before 11 AM.</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              🏆 GENERATE OFFICIAL CERTIFICATE
+            </button>
+          </form>
+
+          <!-- Preview + Score + Actions -->
+          <div class="cert-output-col">
+            <!-- Uselessness Score Meter -->
+            <div class="score-banner glass-card" id="score-banner">
+              <div class="score-top">
+                <div>
+                  <span class="score-kicker">OFFICIAL USELESSNESS SCORE</span>
+                  <h3 id="score-rank-title">Waiting for generation...</h3>
+                </div>
+                <div class="score-big" id="score-big">--%</div>
+              </div>
+              <div class="progress-bar-track">
+                <div id="score-progress-fill" class="progress-bar-fill" style="width: 0%;"></div>
+              </div>
+              <p id="score-funny-msg" class="score-funny-msg">Submit the form to calculate your laziness level (50%–100%).</p>
+            </div>
+
+            <!-- Live Golden Certificate -->
+            <div class="cert-frame-wrap">
+              <article id="certificate-card" class="certificate-card" aria-label="Generated Certificate of Uselessness">
+                <div class="cert-border-outer">
+                  <div class="cert-border-inner">
+                    <!-- Scanner laser line (shown when verifying) -->
+                    <div id="scanner-beam" class="scanner-beam hidden"></div>
+
+                    <div class="cert-top-dept">INTERNATIONAL DEPARTMENT OF USELESS TALENTS</div>
+                    <div class="cert-top-slogan">"Recognizing Skills That Nobody Asked For!"</div>
+
+                    <h3 class="cert-title">CERTIFICATE OF USELESSNESS</h3>
+                    <div class="cert-level-badge" id="cert-level-view">DISTRICT LEVEL CHALTA HAI</div>
+
+                    <p class="cert-body-text">
+                      This prestigious certificate is awarded to
+                      <strong class="cert-recipient-name" id="cert-name-view">Aarav 'Chalta Hai' Verma</strong>
+                      for demonstrating extraordinary excellence in the highly unnecessary field of
+                      <strong class="cert-talent-name" id="cert-talent-view">Professional Sleeper</strong>.
+                    </p>
+
+                    <p class="cert-custom-desc" id="cert-desc-view">
+                      "Has successfully ignored 47 alarms and 12 responsibilities before 11 AM."
+                    </p>
+
+                    <div class="cert-bottom-row">
+                      <div class="cert-sig">
+                        <span class="sig-script">Shri Aalsi Prasad</span>
+                        <span class="sig-rule"></span>
+                        <small>Director of Nap Operations</small>
+                      </div>
+
+                      <div class="cert-seal-box">
+                        <div class="cert-gold-seal">
+                          <span>OFFICIAL</span>
+                          <strong>IDUT</strong>
+                          <span>SEAL</span>
+                        </div>
+                        <div class="cert-meta">
+                          <span id="cert-no-view">IDUT-2026-8412</span> •
+                          <span id="cert-date-view">Nov 27, 2026</span>
+                        </div>
+                      </div>
+
+                      <div class="cert-sig">
+                        <span class="sig-script">Madam Kal-Karenge</span>
+                        <span class="sig-rule"></span>
+                        <small>Chief Procrastination Officer</small>
+                      </div>
+                    </div>
+
+                    <p class="cert-footer-line">
+                      Your contribution to doing absolutely nothing will never be forgotten.
+                    </p>
+
+                    <div class="cert-stamp" id="cert-stamp">100% USELESS APPROVED</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Post-Generation Action Buttons -->
+            <div class="cert-actions-panel glass-card">
+              <div class="cert-btn-grid">
+                <button id="verify-cert-btn" class="btn btn-secondary" type="button">🔎 VERIFY MY CERTIFICATE</button>
+                <button id="roast-cert-btn" class="btn btn-danger-outline" type="button">💀 ROAST MY CERTIFICATE</button>
+                <button id="roast-me-btn" class="btn btn-primary" type="button">🔥 ROAST ME BRO 🔥</button>
+                <button id="download-png-btn" class="btn btn-accent" type="button">⬇️ DOWNLOAD PNG</button>
+                <button id="download-pdf-btn" class="btn btn-accent" type="button">📄 DOWNLOAD PDF</button>
+                <button id="share-cert-btn" class="btn btn-ghost" type="button">📤 SHARE WITH FRIENDS</button>
+                <button id="generate-another-btn" class="btn btn-ghost" type="button">🔄 GENERATE ANOTHER</button>
+              </div>
+
+              <!-- Dynamic Output Box for Scanner & Roasts -->
+              <div id="cert-feedback-box" class="cert-feedback-box hidden">
+                <div id="cert-feedback-title" class="feedback-title"></div>
+                <p id="cert-feedback-text" class="feedback-text"></p>
+                <button id="another-roast-btn" class="btn btn-sm btn-primary hidden" type="button">🔥 Generate Another Roast</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LocalStorage Saved Certificates -->
+        <div class="saved-certs-wrap">
+          <div class="saved-head">
+            <h3>🗄️ Your Saved Certificates (LocalStorage) <span id="saved-count-badge" class="pill-tag">0</span></h3>
+            <button id="clear-saved-btn" class="btn btn-danger-outline btn-sm hidden" type="button">🗑️ Clear History</button>
+          </div>
+          <div id="saved-certs-grid" class="saved-certs-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 8: USELESSGPT CHATBOT
+         ===================================================================== -->
+    <section class="section" id="uselessgpt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">ARTIFICIAL UNINTELLIGENCE v0.01</span>
+          <h2 class="section-title">USELESSGPT – THE MOST USELESS AI EVER</h2>
+          <p class="section-desc">
+            Powered by 0 neural networks and 100% bad advice. Ask for life advice, motivation, or career wisdom.
+          </p>
+        </div>
+
+        <div class="chat-shell glass-card">
+          <div class="chat-header">
+            <div class="chat-bot-id">
+              <span class="bot-avatar">🤖💤</span>
+              <div>
+                <strong>UselessGPT</strong>
+                <small>Online (barely awake)</small>
+              </div>
+            </div>
+            <button id="clear-chat-btn" class="btn btn-ghost btn-sm" type="button">🧹 Clear Chat</button>
+          </div>
+
+          <div class="chat-quick-prompts">
+            <button class="prompt-chip" type="button" data-prompt="How do I become successful?">How do I become successful?</button>
+            <button class="prompt-chip" type="button" data-prompt="Give me motivation.">Give me motivation.</button>
+            <button class="prompt-chip" type="button" data-prompt="How can I stop procrastinating?">How can I stop procrastinating?</button>
+            <button class="prompt-chip" type="button" data-prompt="Are you intelligent?">Are you intelligent?</button>
+          </div>
+
+          <div id="chat-messages" class="chat-messages" aria-live="polite">
+            <div class="chat-msg bot">
+              <div class="msg-bubble">Namaste! I am UselessGPT. Ask me anything and I will politely demotivate you.</div>
+            </div>
+          </div>
+
+          <form id="chat-form" class="chat-input-row">
+            <input id="chat-input" type="text" placeholder="Ask UselessGPT something serious..." autocomplete="off" />
+            <button class="btn btn-primary" type="submit">Send 🚀</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 9: USELESS PEOPLE'S COURT
+         ===================================================================== -->
+    <section class="section" id="courtroom">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">SUPREME COURT OF LAZINESS</span>
+          <h2 class="section-title">USELESS PEOPLE'S COURT</h2>
+          <p class="section-desc">
+            Select your fictional crime below and face Judge Sharma's ruthless comedic gavel.
+          </p>
+        </div>
+
+        <div class="court-grid glass-card">
+          <div class="court-left">
+            <h3>⚖️ Select Your Crime</h3>
+            <div id="crime-list" class="crime-list">
+              <label class="crime-option"><input type="radio" name="crime" value="Sleeping during working hours" checked /> <span>😴 Sleeping during working hours</span></label>
+              <label class="crime-option"><input type="radio" name="crime" value="Ignoring WhatsApp messages" /> <span>📱 Ignoring WhatsApp messages (Blue ticks off)</span></label>
+              <label class="crime-option"><input type="radio" name="crime" value="Watching reels for five hours" /> <span>🎬 Watching reels for five hours straight</span></label>
+              <label class="crime-option"><input type="radio" name="crime" value="Saying 'five more minutes'" /> <span>⏰ Saying "five more minutes" 14 times</span></label>
+              <label class="crime-option"><input type="radio" name="crime" value="Eating someone else's food" /> <span>🍕 Eating someone else's food from the fridge</span></label>
+              <label class="crime-option"><input type="radio" name="crime" value="Submitting assignments at the last minute" /> <span>📝 Submitting assignments at 11:59:58 PM</span></label>
+            </div>
+            <button id="judge-verdict-btn" class="btn btn-primary btn-block" type="button">🔨 ORDER! DELIVER VERDICT</button>
+          </div>
+
+          <div class="court-right">
+            <div class="judge-stage" id="judge-stage">
+              <div class="judge-avatar" id="judge-avatar">👨‍⚖️</div>
+              <div class="gavel-icon" id="gavel-icon">🔨</div>
+            </div>
+            <div id="verdict-box" class="verdict-box">
+              <div class="verdict-badge" id="verdict-badge">COURT IN SESSION</div>
+              <h3 id="verdict-title">Pick a crime and click Deliver Verdict!</h3>
+              <p id="verdict-sentence">Judge Sharma is currently finishing his samosa. Proceed when ready.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 10: USELESS HALL OF FAME + SECRET GOLDEN BUTTON
+         ===================================================================== -->
+    <section class="section" id="hall-of-fame">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">FICTIONAL COMEDY RECORDS • NOT REAL</span>
+          <h2 class="section-title">USELESS HALL OF FAME</h2>
+          <p class="section-desc">
+            All records below are 100% fictional comedy achievements honored by our lazy historians.
+          </p>
+        </div>
+
+        <div id="hof-grid" class="hof-grid"></div>
+
+        <!-- Secret Golden Legend Trigger -->
+        <div class="secret-gold-bar">
+          <button id="secret-gold-btn" class="secret-gold-btn" type="button" title="Shhh... a hidden golden honor!">
+            ✨ Secret Golden Button (Award Ultimate Title)
+          </button>
+          <span id="ultimate-legend-badge" class="ultimate-badge hidden">👑 TITLE UNLOCKED: ULTIMATE USELESS LEGEND</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>CERTIFICATE OF USELESSNESS</strong> — International Department of Useless Talents<br />
+        <small>Fictional parody portal. No real government affiliation, zero productivity guaranteed.</small>
+      </div>
+      <div class="footer-right">
+        <button id="tiny-dont-click-btn" class="tiny-dont-click" type="button">don't click</button>
+        <button id="footer-crash-btn" class="tiny-dont-click" type="button">crash server</button>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
